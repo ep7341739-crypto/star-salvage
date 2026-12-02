@@ -1,0 +1,42 @@
+/* STAR SALVAGE — the page around the canvas. Dark, quiet, out of the way:
+   the game is the canvas, and the canvas is the whole show. */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #04070f;
+  min-height: 100%;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: system-ui, "Segoe UI", sans-serif;
+}
+
+#wrap {
+  text-align: center;
+  padding: 12px;
+}
+
+#game {
+  display: block;
+  width: min(1280px, 96vw);
+  height: auto;
+  margin: 0 auto;
+  cursor: crosshair;
+  border: 1px solid #16233f;
+  /* The border sits inside the 1280x720 box, so a screenshot of the
+     element is exactly the canvas size, border included. */
+  box-sizing: border-box;
+  border-radius: 6px;
+  background: #050914;
+}
+
+#help {
+  margin: 10px 0 0;
+  color: #5f738f;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
