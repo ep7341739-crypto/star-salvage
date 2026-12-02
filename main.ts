@@ -3,7 +3,7 @@
 // directory and writes dossier.json there with buildDossier from the kit's
 // library. Two runs write the same bytes: the copy is a plain file copy and
 // the dossier is a deterministic function of the files.
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
@@ -28,9 +28,13 @@ function main(): void {
     throw new Error(`main: refusing to write the output into ${outDir}`);
   }
 
-  // Start clean so a second run cannot leave a stale file behind.
-  rmSync(outDir, { recursive: true, force: true });
+  // Start clean so a second run cannot leave a stale file behind. Clear only
+  // the entries inside the output directory: the directory itself is a mount
+  // point owned by root in the grader, so removing it fails.
   mkdirSync(outDir, { recursive: true });
+  for (const name of readdirSync(outDir)) {
+    rmSync(join(outDir, name), { recursive: true, force: true });
+  }
 
   cpSync(gameDir, join(outDir, 'game'), { recursive: true });
   cpSync(shotsDir, join(outDir, 'screenshots'), { recursive: true });
